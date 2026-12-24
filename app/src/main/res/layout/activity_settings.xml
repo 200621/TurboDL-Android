@@ -1,0 +1,156 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/canvas">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingTop="14dp" android:paddingBottom="24dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginBottom="4dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="设置" android:textColor="@color/ink" android:textSize="30sp" android:textStyle="bold" android:letterSpacing="-0.02" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="TurboDL 引擎全部可调参数" android:textColor="@color/inkFaint" android:textSize="12sp" android:layout_marginTop="4dp" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_card" android:padding="14dp" android:layout_marginTop="10dp">
+                <TextView style="@style/CardSectionTitle" android:text="① 插件（官方可选模块）" />
+                <CheckBox android:id="@+id/hlsCheck" style="@style/CheckRow" android:text="HLS 后端（.m3u8 视频流）" />
+                <CheckBox android:id="@+id/parserCheck" style="@style/CheckRow" android:text="平台解析器（微博 / 小红书 / Pixiv）" />
+                <CheckBox android:id="@+id/jsCheck" style="@style/CheckRow" android:text="JavaScript 插件加载器（需自带脚本）" />
+                <!-- ===== 并发 ===== -->
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_card" android:padding="14dp" android:layout_marginTop="10dp">
+                <TextView style="@style/CardSectionTitle" android:text="② 并发与连接" />
+                <TextView style="@style/LabelText" android:text="每任务连接数（1-256，默认16）" />
+                <EditText android:id="@+id/connInput" style="@style/NumInput" android:inputType="number" />
+                <TextView style="@style/LabelText" android:text="并发任务数（1-32，默认3）" />
+                <EditText android:id="@+id/concurrentInput" style="@style/NumInput" android:inputType="number" />
+                <TextView style="@style/LabelText" android:text="全局连接上限（0=不限）" />
+                <EditText android:id="@+id/totalConnInput" style="@style/NumInput" android:inputType="number" />
+                <TextView style="@style/LabelText" android:text="每主机连接上限（0=不限）" />
+                <EditText android:id="@+id/perHostInput" style="@style/NumInput" android:inputType="number" />
+                <TextView style="@style/LabelText" android:text="空闲连接池（默认256）" />
+                <EditText android:id="@+id/idleInput" style="@style/NumInput" android:inputType="number" />
+                <TextView style="@style/LabelText" android:text="Keep-Alive 秒（默认300）" />
+                <EditText android:id="@+id/keepAliveInput" style="@style/NumInput" android:inputType="number" />
+                <!-- ===== 分段 ===== -->
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_card" android:padding="14dp" android:layout_marginTop="10dp">
+                <TextView style="@style/CardSectionTitle" android:text="③ 分段策略" />
+                <CheckBox android:id="@+id/dynSegCheck" style="@style/CheckRow" android:text="动态分段（自动拆分提速）" />
+                <CheckBox android:id="@+id/tailAssistCheck" style="@style/CheckRow" android:text="尾部加速（tail assist）" />
+                <CheckBox android:id="@+id/overlapCheck" style="@style/CheckRow" android:text="重叠合并（overlap merge）" />
+                <CheckBox android:id="@+id/bufferedWriteCheck" style="@style/CheckRow" android:text="缓冲写盘" />
+                <TextView style="@style/LabelText" android:text="尾部加速阈值 KB（默认8）" />
+                <EditText android:id="@+id/tailMinInput" style="@style/NumInput" android:inputType="number" />
+                <TextView style="@style/LabelText" android:text="每段最多再拆次数（默认6）" />
+                <EditText android:id="@+id/maxSplitsInput" style="@style/NumInput" android:inputType="number" />
+                <TextView style="@style/LabelText" android:text="最小分段 KB（默认256）" />
+                <EditText android:id="@+id/minSegInput" style="@style/NumInput" android:inputType="number" />
+                <TextView style="@style/LabelText" android:text="块大小 KB（默认16384=16MB）" />
+                <EditText android:id="@+id/blockInput" style="@style/NumInput" android:inputType="number" />
+                <TextView style="@style/LabelText" android:text="每连接分段数（默认4）" />
+                <EditText android:id="@+id/segPerConnInput" style="@style/NumInput" android:inputType="number" />
+                <TextView style="@style/LabelText" android:text="每任务最大分段（0=不限）" />
+                <EditText android:id="@+id/maxSegPerTaskInput" style="@style/NumInput" android:inputType="number" />
+                <TextView style="@style/LabelText" android:text="背压连续失败阈值（默认4）" />
+                <EditText android:id="@+id/backpressureInput" style="@style/NumInput" android:inputType="number" />
+                <!-- ===== 加速 ===== -->
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_card" android:padding="14dp" android:layout_marginTop="10dp">
+                <TextView style="@style/CardSectionTitle" android:text="④ 加速" />
+                <CheckBox android:id="@+id/warmUpCheck" style="@style/CheckRow" android:text="连接预热（warm-up）" />
+                <CheckBox android:id="@+id/slowStartCheck" style="@style/CheckRow" android:text="慢启动（slow start）" />
+                <CheckBox android:id="@+id/adaptiveCheck" style="@style/CheckRow" android:text="自适应并发" />
+                <TextView style="@style/LabelText" android:text="自适应方向：DOWNWARD / UPWARD" />
+                <EditText android:id="@+id/adaptiveModeInput" style="@style/TextInput" android:inputType="text" />
+                <TextView style="@style/LabelText" android:text="预热连接数（0=自动）" />
+                <EditText android:id="@+id/warmUpCountInput" style="@style/NumInput" android:inputType="number" />
+                <TextView style="@style/LabelText" android:text="预热最大并行（默认4）" />
+                <EditText android:id="@+id/warmUpParallelInput" style="@style/NumInput" android:inputType="number" />
+                <TextView style="@style/LabelText" android:text="慢启动初始连接（0=自动）" />
+                <EditText android:id="@+id/slowStartInitInput" style="@style/NumInput" android:inputType="number" />
+                <!-- ===== 限速与重试 ===== -->
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_card" android:padding="14dp" android:layout_marginTop="10dp">
+                <TextView style="@style/CardSectionTitle" android:text="⑤ 限速与重试" />
+                <TextView style="@style/LabelText" android:text="全局限速 KB/s（0=不限速）" />
+                <EditText android:id="@+id/speedInput" style="@style/NumInput" android:inputType="number" />
+                <TextView style="@style/LabelText" android:text="最大重试次数（默认5）" />
+                <EditText android:id="@+id/retryInput" style="@style/NumInput" android:inputType="number" />
+                <!-- ===== 超时 ===== -->
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_card" android:padding="14dp" android:layout_marginTop="10dp">
+                <TextView style="@style/CardSectionTitle" android:text="⑥ 超时（毫秒）" />
+                <TextView style="@style/LabelText" android:text="连接超时（默认15000）" />
+                <EditText android:id="@+id/connTimeoutInput" style="@style/NumInput" android:inputType="number" />
+                <TextView style="@style/LabelText" android:text="读取超时（默认30000）" />
+                <EditText android:id="@+id/readTimeoutInput" style="@style/NumInput" android:inputType="number" />
+                <TextView style="@style/LabelText" android:text="探测超时（默认6000）" />
+                <EditText android:id="@+id/probeTimeoutInput" style="@style/NumInput" android:inputType="number" />
+                <TextView style="@style/LabelText" android:text="探测重试（默认1）" />
+                <EditText android:id="@+id/probeRetriesInput" style="@style/NumInput" android:inputType="number" />
+                <TextView style="@style/LabelText" android:text="卡住判定（默认30000）" />
+                <EditText android:id="@+id/stallTimeoutInput" style="@style/NumInput" android:inputType="number" />
+                <TextView style="@style/LabelText" android:text="最大卡住恢复次数（默认3）" />
+                <EditText android:id="@+id/maxStallInput" style="@style/NumInput" android:inputType="number" />
+                <TextView style="@style/LabelText" android:text="预热超时（默认8000）" />
+                <EditText android:id="@+id/warmUpTimeoutInput" style="@style/NumInput" android:inputType="number" />
+                <!-- ===== 传输 ===== -->
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_card" android:padding="14dp" android:layout_marginTop="10dp">
+                <TextView style="@style/CardSectionTitle" android:text="⑦ 传输层" />
+                <TextView style="@style/LabelText" android:text="User-Agent" />
+                <EditText android:id="@+id/uaInput" style="@style/TextInput" android:inputType="text" android:maxLines="3" />
+                <CheckBox android:id="@+id/forceHttp1Check" style="@style/CheckRow" android:text="强制 HTTP/1.1（关闭 HTTP/2）" />
+                <CheckBox android:id="@+id/trustAllCheck" style="@style/CheckRow" android:text="信任全部证书（跳过 TLS 校验，不安全）" />
+                <CheckBox android:id="@+id/skipProbeCheck" style="@style/CheckRow" android:text="已知大小时跳过探测" />
+                <CheckBox android:id="@+id/trustWeakCheck" style="@style/CheckRow" android:text="容忍弱验证器" />
+                <!-- ===== DNS 与工作目录 ===== -->
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_card" android:padding="14dp" android:layout_marginTop="10dp">
+                <TextView style="@style/CardSectionTitle" android:text="⑧ DNS / 工作目录" />
+                <TextView style="@style/LabelText" android:text="DNS 模式：system / static / doh" />
+                <EditText android:id="@+id/dnsModeInput" style="@style/TextInput" android:inputType="text" />
+                <TextView style="@style/LabelText" android:text="静态 hosts（每行「域名 IP1 IP2」，仅 static 生效）" />
+                <EditText android:id="@+id/dnsHostsInput" style="@style/TextInput" android:inputType="textMultiLine" />
+                <TextView style="@style/LabelText" android:text="DoH 地址（仅 doh 生效，如 https://doh.pub/dns-query）" />
+                <EditText android:id="@+id/dnsDohInput" style="@style/TextInput" android:inputType="textUri" />
+                <TextView style="@style/LabelText" android:text="HTTP 版本策略：UNSET / AUTO / FORCE_HTTP1 / FORCE_HTTP2" />
+                <EditText android:id="@+id/httpPolicyInput" style="@style/TextInput" android:inputType="text" />
+                <TextView style="@style/LabelText" android:text="工作目录（留空 = 目标文件同级）" />
+                <EditText android:id="@+id/workDirInput" style="@style/TextInput" android:inputType="textUri" />
+                <!-- ===== 代理 ===== -->
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_card" android:padding="14dp" android:layout_marginTop="10dp">
+                <TextView style="@style/CardSectionTitle" android:text="⑨ 代理" />
+                <TextView style="@style/LabelText" android:text="模式：direct / system / manual / socks" />
+                <EditText android:id="@+id/proxyModeInput" style="@style/TextInput" android:inputType="text" />
+                <TextView style="@style/LabelText" android:text="主机" />
+                <EditText android:id="@+id/proxyHostInput" style="@style/TextInput" android:inputType="textUri" />
+                <TextView style="@style/LabelText" android:text="端口" />
+                <EditText android:id="@+id/proxyPortInput" style="@style/NumInput" android:inputType="number" />
+                <TextView style="@style/LabelText" android:text="用户名（可选）" />
+                <EditText android:id="@+id/proxyUserInput" style="@style/TextInput" android:inputType="text" />
+                <TextView style="@style/LabelText" android:text="密码（可选）" />
+                <EditText android:id="@+id/proxyPassInput" style="@style/TextInput" android:inputType="textPassword" />
+                <!-- ===== IO ===== -->
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_card" android:padding="14dp" android:layout_marginTop="10dp">
+                <TextView style="@style/CardSectionTitle" android:text="⑩ IO 与缓冲" />
+                <TextView style="@style/LabelText" android:text="单缓冲 KB（默认1024）" />
+                <EditText android:id="@+id/ioBufInput" style="@style/NumInput" android:inputType="number" />
+                <TextView style="@style/LabelText" android:text="缓冲总预算 MB（默认32）" />
+                <EditText android:id="@+id/ioBudgetInput" style="@style/NumInput" android:inputType="number" />
+                <TextView style="@style/LabelText" android:text="进度上报间隔 ms（默认200）" />
+                <EditText android:id="@+id/progressMsInput" style="@style/NumInput" android:inputType="number" />
+                <CheckBox android:id="@+id/directIoCheck" style="@style/CheckRow" android:text="Direct IO 缓冲" />
+                <!-- ===== 应用行为 ===== -->
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_card" android:padding="14dp" android:layout_marginTop="10dp">
+                <TextView style="@style/CardSectionTitle" android:text="⑪ 应用行为" />
+                <CheckBox android:id="@+id/fgCheck" style="@style/CheckRow" android:text="后台继续下载（前台服务）" />
+                <CheckBox android:id="@+id/notifyCheck" style="@style/CheckRow" android:text="通知栏显示进度" />
+                <CheckBox android:id="@+id/wifiCheck" style="@style/CheckRow" android:text="仅 Wi-Fi 下载" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="20dp">
+                <Button android:id="@+id/cancelBtn" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:text="返回" android:layout_marginEnd="8dp" android:background="@drawable/bg_pill" android:textColor="@color/ink" android:textAllCaps="false" android:stateListAnimator="@null" />
+                <Button android:id="@+id/resetBtn" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:text="恢复默认" android:layout_marginEnd="8dp" android:background="@drawable/bg_pill" android:textColor="@color/ink" android:textAllCaps="false" android:stateListAnimator="@null" />
+                <Button android:id="@+id/saveBtn" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:text="保存" android:background="@drawable/bg_pill_primary" android:textColor="@color/onAccent" android:textAllCaps="false" android:stateListAnimator="@null" />
+            </LinearLayout>
+            <TextView android:id="@+id/hintText" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/inkMuted" android:textSize="11sp" android:layout_marginTop="10dp" android:layout_marginBottom="24dp" android:text="保存后引擎会重建，正在下载的任务会中断。" />
+        </LinearLayout>
+</ScrollView>

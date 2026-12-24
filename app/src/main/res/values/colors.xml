@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FluxDown「Flux Lumen」色板 · 暗色（DarkRamp n1..n12 + 状态色 + 8 个分类色点） -->
+<resources>
+    <!-- n1..n12 中性冷灰渐变 -->
+    <color name="n1">#07080A</color>
+    <color name="n2">#0B0D10</color>
+    <color name="n3">#101216</color>
+    <color name="n4">#15181D</color>
+    <color name="n5">#1B1E25</color>
+    <color name="n6">#232730</color>
+    <color name="n7">#2F3440</color>
+    <color name="n8">#424857</color>
+    <color name="n9">#6B7183</color>
+    <color name="n10">#9298A8</color>
+    <color name="n11">#C3C7D2</color>
+    <color name="n12">#F1F2F5</color>
+
+    <color name="canvas">@color/n1</color>
+    <color name="ink">@color/n12</color>
+    <color name="inkMuted">@color/n10</color>
+    <color name="inkFaint">@color/n9</color>
+
+    <!-- 白色玻璃层：alpha .04 / .07 / .10 / .14 复合到 canvas 上 -->
+    <color name="glass1">#12FFFFFF</color>
+    <color name="glass2">#1CFFFFFF</color>
+    <color name="glass3">#26FFFFFF</color>
+    <color name="glass4">#33FFFFFF</color>
+    <color name="glassSolid1">#131519</color>
+    <color name="glassSolid2">#1C1F24</color>
+    <color name="glassSolid3">#24282F</color>
+    <color name="glassSolid4">#2C3038</color>
+
+    <color name="hairline">#14FFFFFF</color>
+    <color name="hairlineStrong">#29FFFFFF</color>
+
+    <!-- 强调色（品牌蓝） -->
+    <color name="accent">#3D7EFF</color>
+    <color name="accentHi">#7AA8FF</color>
+    <color name="accentLo">#2A3D66</color>
+    <color name="onAccent">#04101F</color>
+
+    <!-- 状态色（降饱和） -->
+    <color name="coral">#FF5A5F</color>
+    <color name="coralText">#FF7A7F</color>
+    <color name="mint">#3DDC97</color>
+    <color name="mintText">#3DDC97</color>
+    <color name="amber">#F5B544</color>
+    <color name="amberText">#F5B544</color>
+    <color name="violet">#8B5CF6</color>
+
+    <!-- 流量条：已完成 / 剩余 / 失败 -->
+    <color name="flowDone">#85F1F2F5</color>
+    <color name="flowRemain">#14F1F2F5</color>
+    <color name="flowFail">#FF5A5F</color>
+
+    <!-- 8 个分类色点（Video/Audio/Document/Image/Program/Archive/Ebook/Other） -->
+    <color name="catVideo">#B28CFF</color>
+    <color name="catAudio">#FF8AD0</color>
+    <color name="catDocument">#6FB4FF</color>
+    <color name="catImage">#5FE3A8</color>
+    <color name="catProgram">#FFB064</color>
+    <color name="catArchive">#E6D36A</color>
+    <color name="catEbook">#5CD6D6</color>
+    <color name="catOther">#8E94A4</color>
+
+    <!-- 兼容旧引用 -->
+    <color name="bg">@color/canvas</color>
+    <color name="card">@color/glassSolid2</color>
+    <color name="card2">@color/glassSolid3</color>
+    <color name="chip">@color/glass2</color>
+    <color name="stroke">@color/hairlineStrong</color>
+    <color name="textPrimary">@color/ink</color>
+    <color name="textSecondary">@color/inkMuted</color>
+    <color name="textTertiary">@color/inkFaint</color>
+    <color name="accentSoft">@color/accentLo</color>
+    <color name="green">@color/mint</color>
+    <color name="red">@color/coral</color>
+    <color name="orange">@color/amber</color>
+    <color name="yellow">@color/amber</color>
+    <color name="purple">@color/violet</color>
+    <color name="gray">@color/catOther</color>
+</resources>

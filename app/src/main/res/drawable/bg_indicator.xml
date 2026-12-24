@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ScopeTabs 指示条：2dp 高、圆角 2dp、accentHi -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/accentHi" />
+    <corners android:radius="2dp" />
+</shape>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 胶囊（FluxPill）：色点 + 文字 + mono 计数，高 34、全圆 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="34dp"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:background="@drawable/bg_chip"
+    android:paddingStart="14dp"
+    android:paddingEnd="14dp"
+    android:layout_marginEnd="8dp">
+
+    <View
+        android:id="@+id/chipDot"
+        android:layout_width="6dp"
+        android:layout_height="6dp"
+        android:layout_marginEnd="7dp"
+        android:background="@drawable/bg_fab" />
+
+    <TextView
+        android:id="@+id/chipText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/inkMuted"
+        android:textSize="13sp" />
+
+    <TextView
+        android:id="@+id/chipCount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="7dp"
+        android:textColor="@color/inkFaint"
+        android:textSize="12sp"
+        android:fontFamily="monospace" />
+
+</LinearLayout>

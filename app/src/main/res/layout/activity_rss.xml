@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 订阅页：与主界面同一套 FluxDown 布局（大标题 + 玻璃卡 + 胶囊按钮） -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/canvas">
+
+    <!-- FluxHeader -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="bottom"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="4dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="订阅"
+                android:textColor="@color/ink"
+                android:textSize="30sp"
+                android:textStyle="bold"
+                android:letterSpacing="-0.02" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="RSS 定时抓取 · 关键词过滤 · 自动入队"
+                android:textColor="@color/inkFaint"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/backBtn"
+            style="@style/CircleIconButton"
+            android:src="@drawable/ic_back"
+            android:contentDescription="返回" />
+
+        <ImageView
+            android:id="@+id/addBtn"
+            style="@style/CircleIconButton"
+            android:layout_marginStart="8dp"
+            android:src="@drawable/ic_plus"
+            android:contentDescription="新增订阅" />
+    </LinearLayout>
+
+    <!-- 抓取全部 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp">
+
+        <Button
+            android:id="@+id/fetchAllBtn"
+            style="@style/PillButtonPrimary"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:text="抓取全部" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="20dp"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/emptyText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingTop="64dp"
+                android:paddingBottom="64dp"
+                android:gravity="center"
+                android:text="还没有订阅，点右上角 + 添加 RSS 地址"
+                android:textColor="@color/inkFaint"
+                android:textSize="13sp" />
+
+            <LinearLayout
+                android:id="@+id/feedList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
