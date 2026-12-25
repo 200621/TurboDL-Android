@@ -5,16 +5,16 @@
     android:orientation="vertical"
     android:background="@color/canvas">
 
-    <!-- ===== FluxHeader：大标题 + 主机胶囊（左），搜索 / 视图玻璃圆钮（右） ===== -->
+    <!-- ===== Header：大标题 + 主机胶囊（左），搜索 / 视图玻璃圆钮（右） ===== -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="bottom"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
-        android:paddingTop="14dp"
-        android:paddingBottom="4dp">
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="6dp">
 
         <LinearLayout
             android:layout_width="0dp"
@@ -28,7 +28,7 @@
                 android:layout_height="wrap_content"
                 android:text="下载"
                 android:textColor="@color/ink"
-                android:textSize="30sp"
+                android:textSize="32sp"
                 android:textStyle="bold"
                 android:letterSpacing="-0.02" />
 
@@ -40,7 +40,7 @@
                 android:gravity="center_vertical"
                 android:paddingStart="10dp"
                 android:paddingEnd="8dp"
-                android:layout_marginTop="6dp"
+                android:layout_marginTop="8dp"
                 android:background="@drawable/bg_pill"
                 android:clickable="true"
                 android:focusable="true">
@@ -79,7 +79,7 @@
         <ImageView
             android:id="@+id/filterBtn"
             style="@style/CircleIconButton"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="10dp"
             android:src="@drawable/ic_filter"
             android:contentDescription="视图选项" />
     </LinearLayout>
@@ -90,8 +90,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
         android:paddingTop="8dp"
         android:paddingBottom="10dp"
         android:visibility="gone">
@@ -105,7 +105,7 @@
             android:hint="粘贴 HTTP/HTTPS 直链或 .m3u8"
             android:inputType="textUri"
             android:maxLines="2"
-            android:padding="12dp"
+            android:padding="13dp"
             android:textColor="@color/ink"
             android:textColorHint="@color/inkFaint"
             android:textSize="13sp"
@@ -124,16 +124,19 @@
             android:text="下载" />
     </LinearLayout>
 
-    <!-- ===== 英雄卡：速度读数 + 波形位 + 统计 + 全暂停 ===== -->
+    <!-- ===== 英雄卡：速度读数 + 波形位 + 三格统计 + 全暂停 ===== -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:background="@drawable/bg_stat"
-        android:padding="18dp"
+        android:background="@drawable/bg_hero"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="18dp"
+        android:paddingBottom="18dp"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
-        android:layout_marginTop="6dp">
+        android:layout_marginTop="8dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -147,11 +150,20 @@
                 android:layout_weight="1"
                 android:orientation="vertical">
 
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="实时速度"
+                    android:textColor="@color/inkFaint"
+                    android:textSize="11sp"
+                    android:letterSpacing="0.04" />
+
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:gravity="bottom">
+                    android:gravity="bottom"
+                    android:layout_marginTop="2dp">
 
                     <TextView
                         android:id="@+id/speedValue"
@@ -159,7 +171,7 @@
                         android:layout_height="wrap_content"
                         android:text="0"
                         android:textColor="@color/ink"
-                        android:textSize="40sp"
+                        android:textSize="44sp"
                         android:textStyle="bold"
                         android:letterSpacing="-0.03" />
 
@@ -167,11 +179,11 @@
                         android:id="@+id/speedUnit"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="5dp"
-                        android:layout_marginBottom="8dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_marginBottom="9dp"
                         android:text="B/s"
                         android:textColor="@color/inkMuted"
-                        android:textSize="14sp" />
+                        android:textSize="15sp" />
                 </LinearLayout>
 
                 <!-- 波形位：有活跃传输时显示，空闲收起 -->
@@ -179,7 +191,7 @@
                     android:id="@+id/waveRow"
                     android:layout_width="match_parent"
                     android:layout_height="26dp"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="8dp"
                     android:orientation="horizontal"
                     android:gravity="bottom"
                     android:visibility="gone" />
@@ -187,91 +199,104 @@
 
             <ImageView
                 android:id="@+id/globalPauseBtn"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
                 android:background="@drawable/bg_circle"
-                android:padding="13dp"
+                android:padding="14dp"
                 android:src="@drawable/ic_pause"
                 android:contentDescription="全部暂停" />
         </LinearLayout>
 
+        <!-- 三格统计：标签在上、数值在下，中间用竖向 hairline 分隔 -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:layout_marginTop="12dp">
+            android:layout_marginTop="16dp">
 
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
+                android:orientation="vertical">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="↑"
+                    android:text="上传"
                     android:textColor="@color/inkFaint"
-                    android:textSize="12sp" />
+                    android:textSize="11sp" />
 
                 <TextView
                     android:id="@+id/uploadText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="4dp"
+                    android:layout_marginTop="3dp"
                     android:text="0 B/s"
-                    android:textColor="@color/inkMuted"
-                    android:textSize="12sp" />
+                    android:textColor="@color/ink"
+                    android:textSize="14sp"
+                    android:fontFamily="monospace" />
             </LinearLayout>
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="12dp"
+                android:background="@color/hairline" />
 
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
+                android:orientation="vertical">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="活跃"
+                    android:text="活跃任务"
                     android:textColor="@color/inkFaint"
-                    android:textSize="12sp" />
+                    android:textSize="11sp" />
 
                 <TextView
                     android:id="@+id/activeText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="4dp"
+                    android:layout_marginTop="3dp"
                     android:text="0"
-                    android:textColor="@color/inkMuted"
-                    android:textSize="12sp"
+                    android:textColor="@color/ink"
+                    android:textSize="14sp"
                     android:fontFamily="monospace" />
             </LinearLayout>
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="12dp"
+                android:background="@color/hairline" />
 
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1.4"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
+                android:layout_weight="1"
+                android:orientation="vertical">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="剩余"
+                    android:text="可用空间"
                     android:textColor="@color/inkFaint"
-                    android:textSize="12sp" />
+                    android:textSize="11sp" />
 
                 <TextView
                     android:id="@+id/freeText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="4dp"
+                    android:layout_marginTop="3dp"
                     android:text="--"
-                    android:textColor="@color/inkMuted"
-                    android:textSize="12sp"
+                    android:textColor="@color/ink"
+                    android:textSize="14sp"
                     android:fontFamily="monospace" />
             </LinearLayout>
         </LinearLayout>
@@ -282,7 +307,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:scrollbars="none"
-        android:layout_marginTop="12dp">
+        android:layout_marginTop="14dp">
 
         <LinearLayout
             android:id="@+id/tabRow"
@@ -309,9 +334,9 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:paddingTop="10dp"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingTop="12dp"
             android:paddingBottom="10dp" />
     </HorizontalScrollView>
 
@@ -319,10 +344,10 @@
         android:id="@+id/historyTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
         android:paddingTop="2dp"
-        android:paddingBottom="6dp"
+        android:paddingBottom="8dp"
         android:text="历史 0 个任务"
         android:textColor="@color/inkFaint"
         android:textSize="12sp" />
@@ -343,21 +368,21 @@
             android:paddingBottom="16dp" />
     </androidx.core.widget.NestedScrollView>
 
-    <!-- ===== 底部：FAB 与导航栏同层，不重叠 ===== -->
+    <!-- ===== 底部：圆角导航条 + FAB 同层不重叠 ===== -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/canvas"
-        android:paddingBottom="10dp">
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="12dp">
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="60dp"
+            android:layout_height="64dp"
             android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:background="@drawable/bg_card"
-            android:layout_marginStart="12dp"
-            android:layout_marginEnd="72dp">
+            android:background="@drawable/bg_nav"
+            android:layout_marginEnd="76dp">
 
             <LinearLayout
                 android:id="@+id/navDownload"
@@ -376,7 +401,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
+                    android:layout_marginTop="3dp"
                     android:text="下载"
                     android:textColor="@color/accentHi"
                     android:textSize="11sp" />
@@ -399,7 +424,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
+                    android:layout_marginTop="3dp"
                     android:text="订阅"
                     android:textColor="@color/inkFaint"
                     android:textSize="11sp" />
@@ -422,7 +447,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
+                    android:layout_marginTop="3dp"
                     android:text="设备"
                     android:textColor="@color/inkFaint"
                     android:textSize="11sp" />
@@ -445,7 +470,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
+                    android:layout_marginTop="3dp"
                     android:text="设置"
                     android:textColor="@color/inkFaint"
                     android:textSize="11sp" />
@@ -454,14 +479,16 @@
 
         <ImageView
             android:id="@+id/fab"
-            android:layout_width="52dp"
-            android:layout_height="52dp"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
             android:layout_gravity="end|bottom"
-            android:layout_marginEnd="16dp"
-            android:background="@drawable/bg_fab"
-            android:padding="15dp"
+            android:layout_marginEnd="6dp"
+            android:layout_marginBottom="4dp"
+            android:background="@drawable/bg_fab_grad"
+            android:padding="16dp"
             android:src="@drawable/ic_plus"
-            android:elevation="6dp"
+            android:tint="@color/onAccent"
+            android:elevation="8dp"
             android:contentDescription="新建下载" />
     </FrameLayout>
 

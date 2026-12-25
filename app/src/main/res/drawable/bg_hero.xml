@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 英雄卡：左上角带一抹 accent 的斜向渐变 + 1dp 描边，圆角 24dp -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="135"
+                android:startColor="#182033"
+                android:centerColor="#12161D"
+                android:endColor="#0E1116" />
+            <corners android:radius="24dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="24dp" />
+            <stroke android:width="1dp" android:color="@color/hairlineStrong" />
+        </shape>
+    </item>
+</layer-list>
