@@ -23,19 +23,32 @@
 - 按状态/分类筛选、搜索、批量导出 TXT
 - 接收浏览器链接与系统分享
 
-## 未实现
+## Native 引擎（Android arm64）
 
-以下能力依赖 native 引擎（`native/engine`，CMake 开关默认 OFF，需交叉编译 arm64）：
+上游 TurboDL 的 C++20 引擎可以交叉编译到 Android arm64-v8a，静态链接全部依赖，
+产物只有 bionic 系统库依赖。构建脚本与实测数据见 [`android-native/`](android-native/)。
 
-| 能力 | 依赖 | 状态 |
+引擎层能力（在 x86_64 上编译上游引擎、跑上游 12 套官方测试 137 项全部通过）：
+
+| 能力 | 协议/依赖 | 状态 |
 |---|---|---|
-| BitTorrent / magnet / DHT / UPnP | libtorrent-rasterbar ≥ 2.0 + Boost + libcurl 8.2 | 未编译 |
-| DASH（MPD 解析 + 分段下载） | pugixml + curl_url | 未开始 |
-| DASH 双轨合成 MP4 | 静态 FFmpeg | 未开始 |
-| eD2K / Kad | 同上 native 引擎 | 未编译 |
-| FTP / SFTP | libcurl 全组件 | 未编译 |
+| HTTP/1.1、HTTP/2、HTTP/3 (QUIC) | curl 8.20 全组件 | 可用 |
+| FTP、SFTP | curl 8.20 全组件 | 可用 |
+| HLS（含 AES-128、byte-range） | 引擎内建 + FFmpeg | 可用 |
+| DASH（MPD 解析 + 分段） | pugixml + FFmpeg | 可用 |
+| BitTorrent / magnet | libtorrent-rasterbar 2.0.14 + Boost | 可用 |
+| Metalink | pugixml | 可用 |
+| eD2K（经 HTTP 网关） | 引擎内建 | 可用 |
+| 局部修复 `repair` | 引擎内建 | 可用 |
 
-桌面端服务类能力（浏览器扩展、REST/OpenAPI、aria2 JSON-RPC、MCP server、FluxCloud、CDN 加速、yt-dlp 托管）不适用于单机 App 架构。
+`ed2k`（原生 Kad 网络）在上游 `src/capabilities.cpp` 中硬编码为 `false`，是上游未实现项。
+
+**当前限制**：native 引擎尚未接入 `app` 的下载路径，App 仍在用 Kotlin 的
+`turbodl-core`（HTTP 路径）。`.so` 已完成静态核验（ELF 架构、依赖、JNI 符号、16 KiB 对齐），
+但没有在真机上加载运行过。
+
+桌面端服务类能力（浏览器扩展、REST/OpenAPI、aria2 JSON-RPC、MCP server、FluxCloud、
+CDN 加速、yt-dlp 托管）不适用于单机 App 架构。
 
 ## 构建
 
