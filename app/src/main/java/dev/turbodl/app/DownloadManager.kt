@@ -72,6 +72,8 @@ object DownloadManager {
     fun init(context: Context) {
         if (boot != null) return
         val app = context.applicationContext
+        // 官方 native 引擎（HTTP/3、BitTorrent、SFTP、Metalink、DASH 全在此）
+        NativeEngine.init(app)
         val s = SettingsStore(app)
         settings = s
         store = TaskStore(app)
@@ -355,6 +357,13 @@ object DownloadManager {
 
     /** 提交下载，返回引擎任务 ID。 */
     fun submit(url: String, dest: File, headers: Map<String, String> = emptyMap()): Long? {
+        // 官方 native 引擎优先：HTTP/3、BitTorrent、SFTP、Metalink、DASH 都要靠它。
+        // 加载失败（available=false）或该 URL 不被支持时，自动回退纯 Kotlin HTTP 后端。
+        NativeEngine.client?.let { n ->
+            runCatching {
+                n.submit(url, dest, stableKey = "t:${dest.name}", headers = headers)
+            }.getOrNull()?.let { return it }
+        }
         val c = client ?: return null
         val id = runCatching {
             c.submit(DownloadRequest(url = url, destination = dest, headers = headers))
@@ -380,6 +389,21 @@ object DownloadManager {
         }
         return id
     }
+
+    /**
+     * BitTorrent / Magnet 提交。native 引擎要求目标是一个目录（种子内含多个文件）。
+     * 返回 null 表示引擎不可用或提交失败，调用方应提示用户。
+     */
+    fun submitTorrent(magnetOrTorrent: String, destDir: File): Long? {
+        val n = NativeEngine.client ?: return null
+        destDir.mkdirs()
+        return runCatching {
+            n.submitTorrent(magnetOrTorrent, destDir, stableKey = "bt:" + destDir.name)
+        }.getOrNull()
+    }
+
+    /** native 引擎是否已就绪（.so 已加载）。 */
+    val nativeReady: Boolean get() = NativeEngine.available
 
     fun pause(id: Long) {
         client?.pause(id)

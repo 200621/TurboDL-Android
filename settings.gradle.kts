@@ -31,6 +31,7 @@ dependencyResolutionManagement {
 rootProject.name = "TurboDLApp"
 include(":app")
 include(":turbodl-core")
+include(":turbodl-native")
 include(":turbo-plugin-runtime")
 include(":turbo-plugin-hls")
 include(":turbo-plugin-bootstrap")

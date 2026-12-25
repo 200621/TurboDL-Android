@@ -113,7 +113,12 @@ class MainActivity : AppCompatActivity() {
         findViewById<View>(R.id.searchBtn).setOnClickListener { showSearchDialog() }
         findViewById<View>(R.id.filterBtn).setOnClickListener { showViewOptions() }
         findViewById<View>(R.id.hostPill).setOnClickListener {
-            Toast.makeText(this, "本机 · " + downloadDir().absolutePath, Toast.LENGTH_SHORT).show()
+            val engine = if (NativeEngine.available) "官方 native 引擎已加载" else "native 引擎不可用（走内置 HTTP）"
+            Toast.makeText(
+                this,
+                engine + "\n" + downloadDir().absolutePath,
+                Toast.LENGTH_LONG,
+            ).show()
         }
         findViewById<View>(R.id.navSettings).setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
@@ -675,8 +680,31 @@ class MainActivity : AppCompatActivity() {
 
     private fun startDownload() {
         val url = urlInput.text.toString().trim()
-        if (!url.startsWith("http://") && !url.startsWith("https://")) {
-            Toast.makeText(this, "请输入 HTTP/HTTPS 直链", Toast.LENGTH_SHORT).show()
+        val isMagnet = url.startsWith("magnet:")
+        val isTorrent = url.startsWith("http://") || url.startsWith("https://")
+        if (!isMagnet && !isTorrent) {
+            Toast.makeText(this, "请输入 HTTP/HTTPS 直链或 magnet 磁力链", Toast.LENGTH_SHORT).show()
+            return
+        }
+        // BitTorrent / Magnet 走官方 native 引擎，目标必须是目录
+        if (isMagnet || url.endsWith(".torrent", ignoreCase = true)) {
+            if (!NativeEngine.available) {
+                Toast.makeText(this, "native 引擎未加载，无法下载 BT", Toast.LENGTH_LONG).show()
+                return
+            }
+            urlInput.setText("")
+            inputPanel.visibility = View.GONE
+            val dir = File(downloadDir(), "BT_" + System.currentTimeMillis())
+            lifecycleScope.launch(Dispatchers.IO) {
+                val id = DownloadManager.submitTorrent(url, dir)
+                withContext(Dispatchers.Main) {
+                    if (id == null) {
+                        Toast.makeText(this@MainActivity, "BT 提交失败", Toast.LENGTH_LONG).show()
+                    } else {
+                        Toast.makeText(this@MainActivity, "已加入队列：" + dir.name, Toast.LENGTH_SHORT).show()
+                    }
+                }
+            }
             return
         }
         if (settings.wifiOnly && !isWifiConnected()) {

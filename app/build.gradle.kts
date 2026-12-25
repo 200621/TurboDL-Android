@@ -52,6 +52,7 @@ configurations.all {
 
 dependencies {
     implementation(project(":turbodl-core"))
+    implementation(project(":turbodl-native"))
     implementation(project(":turbo-plugin-runtime"))
     implementation(project(":turbo-plugin-hls"))
     implementation(project(":turbo-plugin-bootstrap"))
